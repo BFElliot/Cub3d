@@ -134,7 +134,9 @@ debug: $(LIBFT) $(MLX) | $(BIN_DIR)
 clean:
 	@rm -rf $(OBJ_DIR)
 	@$(MAKE) -C $(LIBFT_DIR) clean
-	@$(MAKE) -C $(MLX_DIR) clean
+	if [ -d $(MLX_DIR) ]; then \
+		make -C $(MLX_DIR) clean; \
+	fi
 	@echo -------------------------------------------------
 	@echo -e "|	Removed $(RED)$(OBJ_DIR)$(NORMAL) directory	🗑️	|"
 	@echo -------------------------------------------------

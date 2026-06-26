@@ -68,7 +68,7 @@ vpath %.c $(SRC_DIR):$(PARSING_DIR):$(RAYCAST_DIR):$(DRAW_DIR):$(GAME_DIR):$(ANI
 
 all: $(BIN_DIR)$(NAME)
 
-$(OBJ_DIR)%.o: %.c $(HEADER) | $(OBJ_DIR)
+$(OBJ_DIR)%.o: %.c $(HEADER) | $(OBJ_DIR) $(MLX_DIR)
 	@echo -e "[$(YELLOW)COMPILING$(NORMAL)] $@"
 	@$(CC) $(CFLAGS) -c $< -o $@
 
@@ -118,11 +118,11 @@ $(BIN_DIR)$(NAME): $(OBJ) $(LIBFT) $(MLX) | $(BIN_DIR)
 	@echo "==================================================================================================";
 	@echo
 
-$(MLX):
-	@if [ ! -d "minilibx-linux" ]; then \
-		echo "The minilibx folder was not found. Cloning the source.\n"; \
-		git clone https://github.com/42paris/minilibx-linux.git; \
-	fi
+$(MLX_DIR):
+	@echo "The minilibx folder was not found. Cloning the source.\n"
+	@git clone https://github.com/42paris/minilibx-linux.git $@
+
+$(MLX): | $(MLX_DIR)
 	$(MAKE) -C $(MLX_DIR)
 
 debug: $(LIBFT) $(MLX) | $(BIN_DIR)

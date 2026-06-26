@@ -52,7 +52,7 @@ CC := cc
 
 CFLAGS := -Wall -Wextra -Werror -I$(INCLUDES)
 
-all: $(NAME) bonus
+all: $(NAME)
 
 %.o: %.c
 	@echo "[COMPILING] $@";$(CC) $(CFLAGS) -c $< -o $@
